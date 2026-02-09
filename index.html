@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Yusaro & Mohammadduhan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Sarabun:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-gold': '#A07E58',
+                        'luxury-gold-light': '#D2B48C',
+                        'luxury-dark': '#2D2420',
+                        'luxury-cream': '#FAF7F2',
+                        'luxury-white': '#FFFFFF',
+                        'luxury-gray': '#8B8B8B'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Sarabun"', 'sans-serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                    },
+                    letterSpacing: {
+                        widest: '.2em',
+                        superwide: '.3em',
+                    },
+                    animation: {
+                        'slow-zoom': 'zoomEffect 25s infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 1.2s ease-out forwards',
+                        'shine': 'shine 5s linear infinite',
+                    },
+                    keyframes: {
+                        zoomEffect: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shine: {
+                            to: { backgroundPosition: '200% center' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Updated Body Background */
+        body { 
+            font-family: 'Sarabun', sans-serif; 
+            color: #2D2420; 
+            overflow-x: hidden;
+            /* Wedding Atmosphere Image */
+            background: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* Overlay to soften the background image for readability */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(250, 247, 242, 0.90); /* luxury-cream with 90% opacity */
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, .serif-font { font-family: 'Playfair Display', serif; }
+        .script-font { font-family: 'Great Vibes', cursive; }
+        
+        /* Reveal Animation */
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* Custom UI Elements */
+        .form-input { 
+            border-bottom: 1px solid #D2B48C; background: transparent; 
+            transition: all 0.3s ease; 
+        }
+        .form-input:focus { border-bottom: 1px solid #2D2420; outline: none; }
+        
+        /* Modern Scrollbar Hide */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Gold Gradient Text Effect */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #8E6E3D, #D4AF37, #F5E086, #D4AF37, #8E6E3D);
+            background-size: 200% auto;
+            color: #D4AF37;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        
+        /* Ornamental Border */
+        .ornament-border::before, .ornament-border::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-style: solid;
+            border-color: #D4AF37;
+            transition: all 0.5s ease;
+        }
+        .ornament-border::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+        .ornament-border::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+        
+        .ornament-border:hover::before, .ornament-border:hover::after {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased relative">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl serif-font tracking-widest text-white relative z-50 transition-colors duration-300" id="nav-logo">
+                Y <span class="text-sm italic text-luxury-gold-light">&</span> D
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 text-[11px] tracking-superwide uppercase text-white font-medium transition-colors duration-300" id="nav-links">
+                <a href="#home" class="hover:text-luxury-gold-light transition-colors relative group">Home</a>
+                <a href="#hosts" class="hover:text-luxury-gold-light transition-colors relative group">Hosts</a>
+                <a href="#gallery" class="hover:text-luxury-gold-light transition-colors relative group">Gallery</a>
+                <a href="#details" class="hover:text-luxury-gold-light transition-colors relative group">Event</a>
+                <a href="#rsvp" class="hover:text-luxury-gold-light transition-colors relative group">RSVP</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white focus:outline-none relative z-50 transition-colors duration-300" id="mobile-menu-btn">
+                <i class="fas fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-luxury-cream z-40 flex flex-col items-center justify-center space-y-8 opacity-0 invisible transition-all duration-300">
+            <a href="#home" class="text-3xl serif-font text-luxury-dark hover:text-luxury-gold" onclick="toggleMobileMenu()">Home</a>
+            <a href="#hosts" class="text-3xl serif-font text-luxury-dark hover:text-luxury-gold" onclick="toggleMobileMenu()">Hosts</a>
+            <a href="#gallery" class="text-3xl serif-font text-luxury-dark hover:text-luxury-gold" onclick="toggleMobileMenu()">Gallery</a>
+            <a href="#details" class="text-3xl serif-font text-luxury-dark hover:text-luxury-gold" onclick="toggleMobileMenu()">Event</a>
+            <a href="#rsvp" class="text-3xl serif-font text-luxury-dark hover:text-luxury-gold" onclick="toggleMobileMenu()">RSVP</a>
+            <p class="text-luxury-gold mt-12 text-xs tracking-superwide">#YD2026</p>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-black">
+            <img src="hero.png" 
+                 alt="Wedding Atmosphere" 
+                 class="w-full h-full object-cover object-center animate-slow-zoom">
+                 
+            <div class="absolute inset-0 bg-black/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-4 mt-10">
+            <p class="script-font text-4xl md:text-5xl text-luxury-gold-light mb-4 animate-fade-in-up">Bismillah</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl serif-font mb-4 leading-tight tracking-tight drop-shadow-xl animate-fade-in-up" style="animation-delay: 0.2s;">
+                Yusaro <span class="text-luxury-gold-light font-light">&</span> Mohammadduhan
+            </h1>
+            
+            <div class="flex items-center justify-center gap-4 mt-8 text-xs md:text-sm font-light tracking-widest uppercase animate-fade-in-up" style="animation-delay: 0.4s;">
+                <span>Saturday</span> • <span>28 March 2026</span> • <span>Nakhon Si Thammarat</span>
+            </div>
+            
+            <a href="#rsvp" class="mt-12 inline-block px-10 py-3 border border-white/40 hover:bg-white hover:text-luxury-dark transition-all duration-300 text-[10px] uppercase tracking-superwide animate-fade-in-up" style="animation-delay: 0.6s;">
+                Save the Date
+            </a>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float opacity-70">
+            <div class="w-px h-16 bg-gradient-to-b from-transparent via-white to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- oldHosts Section -->
+    <section id="hosts" class="py-20 bg-white px-6 relative">
+        <div class="max-w-2xl mx-auto text-center reveal-on-scroll elegant-frame p-10 md:p-12">
+            
+            <span class="text-luxury-gold uppercase tracking-superwide text-[10px] font-semibold block mb-2">
+                In The Name of ALLAH
+            </span>
+            
+            
+            
+            <div class="custom-divider">
+                <span class="text-xl">❦</span>
+            </div>
+            
+            <p class="mb-6 text-gray-500 leading-relaxed font-light italic text-lg">
+                "และหนึ่งในสัญญาณทั้งหลายของพระองค์ คือการที่พระองค์ทรงสร้างคู่ครองให้แก่พวกเจ้าจากตัวของพวกเจ้าเอง <br class="hidden md:block"> 
+                เพื่อพวกเจ้าจะได้มีความสุขอยู่ด้วยกัน และทรงให้มีความรักและความเมตตาระหว่างกัน"
+            </p>
+            
+            <span class="text-sm text-luxury-gold not-italic block font-medium">
+                - อัลกุรอาน 30:21 -
+            </span>
+
+        </div>
+    </section>
+
+
+    <!-- Hosts Section (Background transparent to show body bg) -->
+    <section id="hosts" class="py-24 bg-transparent px-4 relative overflow-hidden">
+        <!-- Optional Pattern Overlay -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-[0.05] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
+
+        <div class="max-w-4xl mx-auto text-center reveal-on-scroll relative z-10">
+            <!-- Image Card Replacement -->
+            <div class="relative max-w-2xl mx-auto mt-8 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] hover:scale-[1.01] transition-transform duration-500">
+                 <img src="card.png" 
+                      alt="Wedding Invitation Card" 
+                      class="w-full h-auto rounded-sm object-cover"
+                      width="1428" 
+                      height="2000">
+            </div>
+        </div>
+    </section>
+
+   <!-- Gallery Section (Background transparent) -->
+    <section id="gallery" class="py-24 bg-transparent overflow-hidden">
+        <div class="text-center mb-12 reveal-on-scroll">
+            <span class="text-luxury-gold uppercase tracking-widest text-[10px]">Moments</span>
+            <h2 class="text-4xl serif-font mt-2 text-luxury-dark">Pre-Wedding</h2>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 md:px-8 group" id="gallery-container">
+            <!-- Modified video container for 9:16 aspect ratio (1080x1920) -->
+            <div class="relative w-full max-w-sm mx-auto aspect-[9/16] mb-4 md:mb-8 rounded-lg overflow-hidden shadow-2xl border-4 border-white/50 bg-black">
+                <video id="wedding-video" 
+                       class="w-full h-full object-cover" 
+                       muted 
+                       loop 
+                       playsinline 
+                       preload="auto"
+                       controls>
+                    <source src="photoview.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <!-- Optional: Overlay Play Button (Visible if autoplay is blocked or paused) -->
+                <div id="video-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300 opacity-0">
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
+                        <i class="fas fa-play text-white text-2xl ml-1"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-luxury-gold/40 text-[10px] mt-2">
+                <i class="fas fa-video mr-1"></i> Video Highlight
+            </p>
+        </div>
+    </section>
+
+    <!-- Details Section (Semi-transparent white) -->
+    <section id="details" class="py-24 bg-white/80 backdrop-blur-sm relative">
+        <div class="max-w-6xl mx-auto px-6 reveal-on-scroll">
+            <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-luxury-gold/20 border border-luxury-gold/20">
+                <div class="p-10 text-center hover:bg-luxury-cream/30 transition-colors">
+                    <i class="fas fa-utensils text-2xl text-luxury-gold mb-6"></i>
+                    <h3 class="text-2xl serif-font mb-2 text-luxury-dark">Walima</h3>
+                    <p class="text-luxury-gold italic text-sm mb-4">รับประทานอาหาร</p>
+                    <p class="text-3xl font-light tracking-tighter mb-2">08:00 - 13:00</p>
+                </div>
+                <div class="p-10 text-center hover:bg-luxury-cream/30 transition-colors">
+                    <i class="fas fa-glass-cheers text-2xl text-luxury-gold mb-6"></i>
+                    <h3 class="text-2xl serif-font mb-2 text-luxury-dark">After Party</h3>
+                    <p class="text-luxury-gold italic text-sm mb-4">ปาร์ตี้สำหรับเพื่อน</p>
+                    <p class="text-3xl font-light tracking-tighter mb-2">16:00 - 20:00</p>
+                </div>
+                <div class="p-10 text-center bg-luxury-dark text-white relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <i class="fas fa-map-marker-alt text-2xl text-luxury-gold-light mb-6"></i>
+                        <h3 class="text-2xl serif-font mb-2">The Venue</h3>
+                        <p class="text-luxury-gold-light italic text-sm mb-4">ชายทะเลบ้านหน้าศาล อ.หัวไทร</p>
+                        <a href="https://maps.app.goo.gl/QoUxL386eZwJP3wf9" target="_blank" class="inline-block mt-4 px-6 py-2 border border-luxury-gold-light text-xs tracking-widest hover:bg-luxury-gold-light hover:text-luxury-dark transition-all">GOOGLE MAP</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown (Background transparent) -->
+    <section class="py-20 bg-transparent text-center">
+        <div class="reveal-on-scroll">
+            <p class="uppercase tracking-superwide text-[10px] mb-8 text-luxury-gold">Time until "I Do"</p>
+            <div class="flex justify-center items-center gap-6 md:gap-12 serif-font text-luxury-dark">
+                <div><span id="days" class="text-4xl md:text-6xl">00</span><div class="text-[9px] uppercase tracking-widest mt-2 text-gray-400">Days</div></div>
+                <span class="text-2xl text-luxury-gold/50">:</span>
+                <div><span id="hours" class="text-4xl md:text-6xl">00</span><div class="text-[9px] uppercase tracking-widest mt-2 text-gray-400">Hours</div></div>
+                <span class="text-2xl text-luxury-gold/50 hidden md:inline">:</span>
+                <div class="hidden md:block"><span id="minutes" class="text-4xl md:text-6xl">00</span><div class="text-[9px] uppercase tracking-widest mt-2 text-gray-400">Mins</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section (Semi-transparent white) -->
+    <section id="rsvp" class="py-24 bg-white/90 backdrop-blur-sm px-6">
+        <div class="max-w-2xl mx-auto reveal-on-scroll">
+            <div class="text-center mb-12">
+                <span class="text-luxury-gold uppercase tracking-widest text-[10px]">Kindly Respond</span>
+                <h2 class="text-4xl serif-font mt-2 text-luxury-dark">R.S.V.P</h2>
+            </div>
+            <form id="rsvpForm" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative">
+                        <input type="text" id="name" class="w-full form-input py-3 text-luxury-dark placeholder-transparent peer" placeholder="Name" required>
+                        <label for="name" class="absolute left-0 -top-3.5 text-xs text-luxury-gold transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-luxury-gold">ชื่อ (Name)</label>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="surname" class="w-full form-input py-3 text-luxury-dark placeholder-transparent peer" placeholder="Surname" required>
+                        <label for="surname" class="absolute left-0 -top-3.5 text-xs text-luxury-gold transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-luxury-gold">นามสกุล (Surname)</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative">
+                        <input type="number" id="followers" min="0" class="w-full form-input py-3 text-luxury-dark placeholder-transparent peer" placeholder="Followers">
+                        <label for="followers" class="absolute left-0 -top-3.5 text-xs text-luxury-gold transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-luxury-gold">ผู้ติดตาม (ไม่รวมท่าน)</label>
+                    </div>
+                    <div class="pt-2">
+                        <label class="block text-xs text-luxury-gold mb-3 uppercase tracking-wider">Trip Plan</label>
+                        <div class="flex space-x-6">
+                            <label class="inline-flex items-center cursor-pointer group">
+                                <div class="relative w-4 h-4 mr-2">
+                                    <input type="radio" name="accommodation" value="roundtrip" class="peer sr-only" checked>
+                                    <div class="w-4 h-4 border border-gray-300 rounded-full peer-checked:border-luxury-gold peer-checked:border-4 transition-all"></div>
+                                </div>
+                                <span class="text-sm text-gray-600 group-hover:text-luxury-dark">ไป-กลับ</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer group">
+                                <div class="relative w-4 h-4 mr-2">
+                                    <input type="radio" name="accommodation" value="stay" class="peer sr-only">
+                                    <div class="w-4 h-4 border border-gray-300 rounded-full peer-checked:border-luxury-gold peer-checked:border-4 transition-all"></div>
+                                </div>
+                                <span class="text-sm text-gray-600 group-hover:text-luxury-dark">ค้างคืน</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-6 border-t border-luxury-gold/10">
+                    <p class="text-xs text-luxury-gold mb-4 uppercase tracking-wider">Session Attendance</p>
+                    <div class="space-y-4">
+                        <label class="flex items-center cursor-pointer group p-3 border border-gray-100 hover:border-luxury-gold/30 rounded transition-all">
+                            <input type="checkbox" name="sessions" value="walima" class="peer sr-only">
+                            <div class="w-5 h-5 border border-gray-300 rounded flex items-center justify-center peer-checked:bg-luxury-gold peer-checked:border-luxury-gold transition-all text-white"><i class="fas fa-check text-[10px]"></i></div>
+                            <div class="ml-3">
+                                <span class="block text-sm text-gray-700 font-medium">Walima (งานเลี้ยง)</span>
+                                <span class="block text-xs text-gray-400">08:00 - 13:00</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center cursor-pointer group p-3 border border-gray-100 hover:border-luxury-gold/30 rounded transition-all">
+                            <input type="checkbox" name="sessions" value="afterparty" class="peer sr-only">
+                            <div class="w-5 h-5 border border-gray-300 rounded flex items-center justify-center peer-checked:bg-luxury-gold peer-checked:border-luxury-gold transition-all text-white"><i class="fas fa-check text-[10px]"></i></div>
+                            <div class="ml-3">
+                                <span class="block text-sm text-gray-700 font-medium">After Party</span>
+                                <span class="block text-xs text-gray-400">16:00 - 20:00</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="text-center pt-6">
+                    <button type="submit" class="w-full md:w-auto px-12 py-4 bg-luxury-dark text-white text-[10px] uppercase tracking-superwide hover:bg-luxury-gold transition-all duration-500 shadow-lg">Confirm Attendance</button>
+                </div>
+            </form>
+            <div id="successMessage" class="hidden text-center py-12 animate-fade-in-up">
+                <i class="fas fa-check-circle text-4xl text-luxury-gold mb-4"></i>
+                <h3 class="text-2xl serif-font mb-2">Thank You</h3>
+                <p class="text-gray-500 font-light text-sm">Jazakallahu Khairan for your confirmation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blessings Section (Background transparent) -->
+    <section id="blessings" class="py-24 bg-transparent px-6">
+        <div class="max-w-2xl mx-auto reveal-on-scroll">
+            <div class="text-center mb-10">
+                <span class="text-luxury-gold uppercase tracking-widest text-[10px]">Wishes</span>
+                <h2 class="text-4xl serif-font mt-2 text-luxury-dark">Blessings</h2>
+            </div>
+            <div class="bg-white/90 backdrop-blur-md p-8 md:p-12 shadow-sm border border-luxury-gold/10 rounded-sm">
+                <div class="flex justify-end mb-2">
+                     <button onclick="generateWish()" class="text-[10px] text-luxury-gold hover:text-luxury-dark uppercase tracking-wider flex items-center gap-2 transition-colors">
+                        <i class="fas fa-magic"></i> AI Assist
+                    </button>
+                </div>
+                <form id="blessingForm" class="space-y-6">
+                    <div class="relative">
+                        <input type="text" id="blessingName" class="w-full form-input py-3 text-luxury-dark placeholder-transparent peer" placeholder="Your Name">
+                        <label for="blessingName" class="absolute left-0 -top-3.5 text-xs text-luxury-gold transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-luxury-gold">จาก (From)</label>
+                    </div>
+                    <div class="relative">
+                        <textarea id="wishMessage" rows="4" class="w-full form-input py-3 text-luxury-dark placeholder-transparent peer resize-none" placeholder="Message"></textarea>
+                        <label for="wishMessage" class="absolute left-0 -top-3.5 text-xs text-luxury-gold transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-luxury-gold">คำอวยพร (Blessing)</label>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="border-b border-luxury-dark text-luxury-dark text-[10px] uppercase tracking-superwide pb-1 hover:text-luxury-gold hover:border-luxury-gold transition-all">Send Blessing</button>
+                    </div>
+                </form>
+                <div id="blessingSuccess" class="hidden text-center py-8">
+                    <p class="text-luxury-gold script-font text-3xl">Thank you for your beautiful words.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 text-center border-t border-luxury-gold/10 relative">
+        <h2 class="text-3xl serif-font text-luxury-dark mb-4">Y & D</h2>
+        <p class="text-luxury-gold text-[10px] uppercase tracking-superwide mb-8">#YD2026</p>
+        <p class="text-xs text-gray-400 font-light leading-relaxed">
+            ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง <br>
+            May Allah bless our union and your presence.
+        </p>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-8 left-6 z-40 flex flex-col items-start gap-4 pointer-events-none">
+        <a href="#blessings" class="pointer-events-auto w-14 h-14 bg-white rounded-full text-luxury-gold shadow-lg flex items-center justify-center hover:bg-luxury-gold hover:text-white transition-all duration-300 group relative border border-luxury-gold/20 hover:scale-110">
+            <i class="fas fa-heart text-xl"></i>
+            <span class="absolute left-16 bg-luxury-dark text-white text-xs py-2 px-4 rounded shadow-md opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none translate-x-[-10px] group-hover:translate-x-0">ส่งคำอวยพร</span>
+        </a>
+        <a href="#rsvp" class="pointer-events-auto w-14 h-14 bg-luxury-gold rounded-full text-white shadow-lg flex items-center justify-center hover:bg-luxury-dark transition-all duration-300 group relative hover:scale-110">
+            <i class="fas fa-envelope-open-text text-xl"></i>
+            <span class="absolute left-16 bg-luxury-dark text-white text-xs py-2 px-4 rounded shadow-md opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none translate-x-[-10px] group-hover:translate-x-0">ตอบรับ (RSVP)</span>
+        </a>
+        <button onclick="window.scrollTo({top:0, behavior:'smooth'})" id="backToTop" class="pointer-events-auto bg-white shadow-lg w-12 h-12 rounded-full text-luxury-dark opacity-0 invisible transition-all duration-500 hover:-translate-y-1 border border-gray-100 flex items-center justify-center">
+            <i class="fas fa-arrow-up text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ... (Navbar, Mobile Menu, Animation, Countdown scripts remain the same) ...
+            
+            // --- AI Wishes ---
+            window.generateWish = function() {
+                const wishes = [
+                    "บารอกัลลอฮุ ลากูมา วาบารอกา อาลายกูมา วาญามะอา บัยนากูมา ฟี คอยรฺ",
+                    "ขอให้อัลลอฮฺทรงประทานความรักความเมตตา และความสุขในการใช้ชีวิตคู่แก่ท่านทั้งสอง",
+                    "ขออัลลอฮฺคุ้มครองครอบครัวของท่านให้ห่างไกลจากบททดสอบที่ยากลำบาก และให้ริสกีเพิ่มพูน",
+                    "Mabrouk! ขอแสดงความยินดีในวันสำคัญ ขอให้รักกันยืนยาว",
+                    "ขอให้อัลลอฮฺทรงผูกพันหัวใจของท่านทั้งสองด้วยความศรัทธา"
+                ];
+                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+                const textarea = document.getElementById('wishMessage');
+                if(textarea) {
+                    textarea.value = randomWish;
+                    textarea.classList.add('bg-luxury-gold/5');
+                    setTimeout(() => textarea.classList.remove('bg-luxury-gold/5'), 500);
+                }
+            };
+
+            // --- Form Handling ---
+            const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzNK6eL2Z1ZMFFWNtunH6UX1E_HqvODhnNWtzW8e5_Oh-aUo4Oq15R8PGPA1JFBb8FgTA/exec"; 
+
+            async function submitData(data, type) {
+                const payload = { ...data, type: type };
+                try {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    return true;
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
+                    return false;
+                }
+            }
+
+            const rsvpForm = document.getElementById('rsvpForm');
+            if(rsvpForm) {
+                rsvpForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const btn = this.querySelector('button');
+                    const originalText = btn.innerText;
+                    btn.innerText = 'Sending...';
+                    btn.disabled = true;
+                    const formData = {
+                        name: document.getElementById('name').value,
+                        surname: document.getElementById('surname').value,
+                        followers: document.getElementById('followers').value,
+                        accommodation: document.querySelector('input[name="accommodation"]:checked').value,
+                        walima: document.querySelector('input[value="walima"]').checked,
+                        party: document.querySelector('input[value="afterparty"]').checked
+                    };
+                    await submitData(formData, 'rsvp');
+                    this.classList.add('hidden');
+                    const successMsg = document.getElementById('successMessage');
+                    if(successMsg) successMsg.classList.remove('hidden');
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                });
+            }
+
+            const blessingForm = document.getElementById('blessingForm');
+            if(blessingForm) {
+                blessingForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const btn = this.querySelector('button');
+                    btn.innerText = 'Sending...';
+                    await submitData({
+                        from: document.getElementById('blessingName').value,
+                        msg: document.getElementById('wishMessage').value
+                    }, 'wish');
+                    this.classList.add('hidden');
+                    const successMsg = document.getElementById('blessingSuccess');
+                    if(successMsg) successMsg.classList.remove('hidden');
+                });
+            }
+
+            // --- 7. Main Gallery Logic (Video Play on Scroll) ---
+            const video = document.getElementById('wedding-video');
+            const videoOverlay = document.getElementById('video-overlay');
+            
+            if (video) {
+                // Ensure video is muted for autoplay support
+                video.muted = true;
+                
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        // Check if video is visible
+                        if (entry.isIntersecting) {
+                            // Try to play
+                            const playPromise = video.play();
+                            if (playPromise !== undefined) {
+                                playPromise.then(() => {
+                                    if(videoOverlay) videoOverlay.style.opacity = '0';
+                                }).catch(error => {
+                                    console.log("Autoplay prevented:", error);
+                                    if(videoOverlay) videoOverlay.style.opacity = '1';
+                                });
+                            }
+                        } else {
+                            // Pause if out of view
+                            video.pause();
+                            if(videoOverlay) videoOverlay.style.opacity = '1';
+                        }
+                    });
+                }, { threshold: 0.4 }); // Adjust threshold
+                
+                videoObserver.observe(video);
+            }
+
+             // --- Navbar & Mobile Menu ---
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.getElementById('nav-links');
+            const navLogo = document.getElementById('nav-logo');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const backToTopBtn = document.getElementById('backToTop');
+            if (navbar) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('glass-nav', 'py-4'); navbar.classList.remove('py-6');
+                        navLogo.classList.replace('text-white', 'text-luxury-dark');
+                        navLinks.classList.replace('text-white', 'text-luxury-dark');
+                        mobileMenuBtn.classList.replace('text-white', 'text-luxury-dark');
+                        backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    } else {
+                        navbar.classList.remove('glass-nav', 'py-4'); navbar.classList.add('py-6');
+                        navLogo.classList.replace('text-luxury-dark', 'text-white');
+                        navLinks.classList.replace('text-luxury-dark', 'text-white');
+                        mobileMenuBtn.classList.replace('text-luxury-dark', 'text-white');
+                        backToTopBtn.classList.add('opacity-0', 'invisible');
+                    }
+                });
+            }
+            window.toggleMobileMenu = function() {
+                const menu = document.getElementById('mobile-menu');
+                const icon = document.getElementById('menu-icon');
+                if (menu) {
+                    if (menu.classList.contains('invisible')) { menu.classList.remove('invisible', 'opacity-0'); icon.classList.replace('fa-bars', 'fa-times'); }
+                    else { menu.classList.add('invisible', 'opacity-0'); icon.classList.replace('fa-times', 'fa-bars'); }
+                }
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal-on-scroll').forEach(section => observer.observe(section));
+
+            const daysEl = document.getElementById("days");
+            if(daysEl) {
+                const countDownDate = new Date("Mar 28, 2026 08:00:00").getTime();
+                setInterval(function() {
+                    const now = new Date().getTime();
+                    const distance = countDownDate - now;
+                    if (distance > 0) {
+                        document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                        document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                        document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                    }
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
